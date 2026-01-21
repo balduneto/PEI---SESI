@@ -122,7 +122,7 @@ const KNOWLEDGE_BASE = {
 const ConfirmationModal = ({ isOpen, onClose, onConfirm, title, message }) => {
   if (!isOpen) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60 p-4 animate-fadeIn">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black bg-opacity-60 p-4 animate-fadeIn">
       <div className="bg-white rounded-lg shadow-2xl max-w-sm w-full overflow-hidden border border-gray-200">
         <div className="bg-yellow-50 p-4 border-b border-yellow-100 flex items-center gap-3">
           <AlertTriangle className="w-6 h-6 text-yellow-600" />
@@ -132,8 +132,18 @@ const ConfirmationModal = ({ isOpen, onClose, onConfirm, title, message }) => {
           <p className="text-gray-700">{message}</p>
         </div>
         <div className="bg-gray-50 p-4 flex justify-end gap-3 border-t border-gray-100">
-          <button onClick={onClose} className="px-4 py-2 rounded-lg text-gray-700 font-medium hover:bg-gray-200 transition-colors border border-gray-300">Cancelar</button>
-          <button onClick={onConfirm} className="px-4 py-2 rounded-lg bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm">Confirmar</button>
+          <button 
+            onClick={onClose}
+            className="px-4 py-2 rounded-lg text-gray-700 font-medium hover:bg-gray-200 transition-colors border border-gray-300"
+          >
+            Cancelar
+          </button>
+          <button 
+            onClick={onConfirm}
+            className="px-4 py-2 rounded-lg bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm"
+          >
+            Confirmar
+          </button>
         </div>
       </div>
     </div>
@@ -141,7 +151,7 @@ const ConfirmationModal = ({ isOpen, onClose, onConfirm, title, message }) => {
 };
 
 const Header = () => (
-  <header className="bg-blue-900 text-white p-6 shadow-lg sticky top-0 z-40 print:hidden">
+  <header className="bg-blue-900 text-white p-6 shadow-lg sticky top-0 z-40">
     <div className="max-w-5xl mx-auto flex items-center justify-between">
       <div className="flex items-center gap-3">
         <Bot className="w-10 h-10 text-yellow-400" />
@@ -201,12 +211,12 @@ const DidacticBlock = ({ title, text, icon: Icon = BookOpen, type = "info" }) =>
 const ReportView = ({ data }) => {
   const { student, profileData, customRecommendations, literacyMethod, date } = data;
   return (
-    <div className="w-full bg-white text-black font-sans leading-relaxed text-sm md:text-base p-8">
+    <div className="w-full bg-white text-black font-sans leading-relaxed text-sm md:text-base p-0 m-0">
       
       {/* Cabeçalho do Relatório */}
       <div className="border-b-4 border-blue-900 pb-6 mb-8 flex justify-between items-start">
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 bg-blue-900 flex items-center justify-center text-white font-bold rounded text-xs" style={{printColorAdjust: 'exact', WebkitPrintColorAdjust: 'exact'}}>SESI</div>
+          <div className="w-16 h-16 bg-blue-900 flex items-center justify-center text-white font-bold rounded text-xs print-color-exact">SESI</div>
           <div>
             <h1 className="text-2xl font-bold text-blue-900 uppercase tracking-tight">Relatório Técnico-Pedagógico</h1>
             <h2 className="text-sm text-gray-600 mt-1 uppercase tracking-wide">Fundamentos para PEI (Plano Educacional Individualizado)</h2>
@@ -219,7 +229,7 @@ const ReportView = ({ data }) => {
       </div>
 
       {/* 1. Identificação */}
-      <div className="mb-8 p-5 bg-gray-50 border border-gray-200 rounded-lg" style={{printColorAdjust: 'exact', WebkitPrintColorAdjust: 'exact'}}>
+      <div className="mb-8 p-5 bg-gray-50 border border-gray-200 rounded-lg print-color-exact">
         <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-4 border-b border-gray-300 pb-2">1. Identificação e Perfil do Estudante</h3>
         <div className="grid grid-cols-2 gap-y-3 gap-x-8">
           <p><span className="font-bold text-gray-700">Nome:</span> {student.studentName}</p>
@@ -237,7 +247,7 @@ const ReportView = ({ data }) => {
       {/* 2. Fundamentação */}
       <div className="mb-8">
         <h3 className="text-xs font-bold text-blue-900 uppercase tracking-wider mb-4 border-b-2 border-blue-100 pb-2">2. Fundamentação Neuroeducacional</h3>
-        <div className="bg-blue-50 p-4 rounded-lg mb-6 border-l-4 border-blue-600" style={{printColorAdjust: 'exact', WebkitPrintColorAdjust: 'exact'}}>
+        <div className="bg-blue-50 p-4 rounded-lg mb-6 border-l-4 border-blue-600 print-color-exact">
           <p className="text-justify italic text-gray-800 leading-relaxed">"{profileData.general}"</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -271,7 +281,7 @@ const ReportView = ({ data }) => {
         <h3 className="text-xs font-bold text-blue-900 uppercase tracking-wider mb-4 border-b-2 border-blue-100 pb-2">3. Plano de Alfabetização e Recursos Tecnológicos</h3>
         <div className="mb-6">
           <h4 className="font-bold text-gray-800 flex items-center gap-2 mb-2"><BookOpen className="w-4 h-4" /> Método de Alfabetização Recomendado</h4>
-          <div className="bg-gray-100 p-4 rounded border-l-4 border-green-500 text-gray-800 shadow-sm" style={{printColorAdjust: 'exact', WebkitPrintColorAdjust: 'exact'}}>
+          <div className="bg-gray-100 p-4 rounded border-l-4 border-green-500 text-gray-800 shadow-sm print-color-exact">
             {literacyMethod}
           </div>
         </div>
@@ -406,7 +416,7 @@ export default function App() {
   const handleResetRequest = () => setShowResetModal(true);
   const confirmReset = () => { setFormData(initialFormState); setReport(null); setCurrentStep(0); setShowResetModal(false); window.scrollTo(0, 0); };
   
-  // Função de impressão robusta
+  // Função Robusta de Impressão
   const printReport = () => {
     // Timeout para garantir que o navegador "perceba" as mudanças de CSS
     setTimeout(() => {
@@ -643,7 +653,7 @@ export default function App() {
       <ConfirmationModal isOpen={showResetModal} onClose={() => setShowResetModal(false)} onConfirm={confirmReset} title="Novo Atendimento" message="Deseja limpar os dados atuais? O relatório atual será perdido." />
 
       {/* CONTAINER DE TELA (SCREEN VIEW) */}
-      <div id="screen-view" className="flex-grow flex flex-col w-full print:hidden">
+      <div id="screen-view" className="flex-grow flex flex-col w-full">
         <Header />
         <main className="max-w-5xl w-full mx-auto p-4 md:p-8 flex-grow">
           {currentStep < 4 && (
@@ -677,7 +687,7 @@ export default function App() {
 
       {/* CONTAINER DE IMPRESSÃO (PRINT VIEW) - Renderizado apenas se houver relatório */}
       {report && (
-        <div id="print-view" className="hidden print:block print:w-full print:absolute print:top-0 print:left-0 print:bg-white print:z-50">
+        <div id="print-view">
           <ReportView data={report} />
         </div>
       )}
